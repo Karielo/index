@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💕</title>
+
+<style>
+body{
+margin:0;
+text-align:center;
+font-family:sans-serif;
+background:#ffc0cb;
+overflow-x:hidden;
+}
+
+.container{
+margin-top:80px;
+}
+
+/* BIGGER BUTTONS */
+button{
+padding:25px 60px;
+margin:20px;
+border:none;
+border-radius:40px;
+font-size:28px;
+font-weight:bold;
+background:#ff1493;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.hidden{display:none;}
+
+.slideshow-box{
+width:350px;
+height:450px;
+margin:30px auto;
+position:relative;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 0 25px rgba(255,105,180,0.6);
+background:white;
+}
+
+.slideItem{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+}
+
+.slideItem img,
+.slideItem video{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:25px;
+}
+
+#foreverBtn{
+background:#ff1493;
+font-size:22px;
+}
+
+/* FINAL SCREEN (SCROLLABLE NOW) */
+#finalScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+flex-direction:column;
+align-items:center;
+background:linear-gradient(135deg,#ff69b4,#ff1493);
+color:white;
+padding:40px 20px;
+box-sizing:border-box;
+overflow-y:auto; /* THIS MAKES IT SCROLLABLE */
+animation:fadeIn 1.5s ease-in-out forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.poem{
+max-width:600px;
+font-size:22px;
+line-height:1.8;
+white-space:pre-line;
+margin-top:20px;
+padding-bottom:60px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 style="font-size:40px;">Will you be my Valentine? 💕</h1>
+
+<button id="yesBtn">YES 💖</button>
+<button id="noBtn">NO 🙈</button>
+
+<div id="surprise" class="hidden">
+
+<h2 style="font-size:32px;">I LOVE YOU 💖</h2>
+
+<div class="slideshow-box">
+
+<div class="slideItem"><img src="photo1.jpg"></div>
+<div class="slideItem"><img src="photo2.jpg"></div>
+<div class="slideItem"><img src="photo3.jpg"></div>
+
+<div class="slideItem"><video muted><source src="video1.mp4" type="video/mp4"></video></div>
+<div class="slideItem"><video muted><source src="video2.mp4" type="video/mp4"></video></div>
+<div class="slideItem"><video muted><source src="video3.mp4" type="video/mp4"></video></div>
+<div class="slideItem"><video muted><source src="video4.mp4" type="video/mp4"></video></div>
+<div class="slideItem"><video muted><source src="video5.mp4" type="video/mp4"></video></div>
+
+</div>
+
+<button id="foreverBtn" class="hidden">Click for a Surprise 💌</button>
+
+</div>
+
+<audio id="drake" src="drake.mp3"></audio>
+
+</div>
+
+<div id="finalScreen">
+<h1 style="font-size:42px;">Be Mine Forever 💖</h1>
+
+<div class="poem">
+You walked in and suddenly I forgot how to act,
+Heart racing fast, yeah… there’s no coming back.
+
+The way you smile should honestly be illegal,
+Got me losing focus thinking thoughts not even PG, girl.
+
+One look from you and my whole world slows,
+Like time itself only moves how your energy flows.
+
+And when you get close? Yeah… it’s unfair,
+Your laugh, your vibe, that little stare.
+
+If loving you heavy is wrong, I’m guilty,
+Cause being yours just feels too silky.
+
+Every little thing about you different,
+Not average, not basic — you’re heaven-sent.
+
+The way you talk, the way you move,
+Got me stuck in a permanent groove.
+
+So don’t play shy, you already know,
+I want you forever — not just for show.
+
+Be my Valentine,
+And my always too. 💕
+</div>
+
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const surprise=document.getElementById("surprise");
+const foreverBtn=document.getElementById("foreverBtn");
+const finalScreen=document.getElementById("finalScreen");
+const drake=document.getElementById("drake");
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.position='relative';
+noBtn.style.left=Math.random()*150+'px';
+});
+
+yesBtn.addEventListener("click",()=>{
+surprise.classList.remove("hidden");
+yesBtn.style.display="none";
+noBtn.style.display="none";
+foreverBtn.classList.remove("hidden");
+drake.play();
+});
+
+foreverBtn.addEventListener("click",()=>{
+finalScreen.style.display="flex";
+foreverBtn.style.display="none";
+});
+
+/* SLIDESHOW */
+let slideIndex=0;
+const slides=document.querySelectorAll(".slideItem");
+
+function showSlide(index){
+slides.forEach((slide)=>{
+slide.style.display="none";
+let vid=slide.querySelector("video");
+if(vid) vid.pause();
+});
+slides[index].style.display="block";
+let activeVid=slides[index].querySelector("video");
+if(activeVid) activeVid.play();
+}
+
+setInterval(()=>{
+slideIndex=(slideIndex+1)%slides.length;
+showSlide(slideIndex);
+},3000);
+
+showSlide(slideIndex);
+</script>
+
+</body>
+</html>
